@@ -1,0 +1,232 @@
+[
+    {
+        "icon": "fas fa-th-large",
+        "title": "App.menu_dashboard",
+        "url": "dashboard",
+        "external": false,
+        "children": [],
+        "permission_controller": ""
+    },
+    {
+        "divider": "App.menu_registration"
+    },
+    {
+        "icon": "fas fa-user-friends",
+        "title": "App.menu_users",
+        "url": "",
+        "external": false,
+        "children": [
+            {
+                "title": "App.menu_list",
+                "url": "user",
+                "external": false
+            },
+            {
+                "title": "App.menu_add",
+                "url": "user\/add",
+                "external": false
+            }
+        ],
+        "permission_controller": "User"
+    },
+    {
+        "icon": "fas fa-user-lock",
+        "title": "App.menu_permission_group",
+        "url": "",
+        "external": false,
+        "children": [
+            {
+                "title": "App.menu_list",
+                "url": "group",
+                "external": false
+            },
+            {
+                "title": "App.menu_add",
+                "url": "group\/add",
+                "external": false
+            }
+        ],
+        "permission_controller": "Group"
+    },
+    {
+        "icon": "fas fa-users",
+        "title": "Streamer",
+        "url": "",
+        "external": false,
+        "children": [
+            {
+                "title": "App.menu_list",
+                "url": "newuser",
+                "external": false
+            },
+            {
+                "title": "App.menu_add",
+                "url": "newuser\/add",
+                "external": false
+            }
+        ],
+        "permission_controller": "Newuser"
+    },
+    {
+        "divider": "App.global_master_data"
+    },
+    {
+        "icon": "far fa-images",
+        "title": "App.banner_title",
+        "url": "#",
+        "external": false,
+        "children": [],
+        "permission_controller": "User"
+    },
+    {
+        "icon": "fas fa-gift",
+        "title": "App.menu_gift",
+        "url": "",
+        "external": false,
+        "children": [
+            {
+                "title": "App.gift_send_list",
+                "url": "gift\/send_list",
+                "external": false
+            },
+            {
+                "title": "App.menu_list",
+                "url": "gift",
+                "external": false
+            },
+            {
+                "title": "App.menu_add",
+                "url": "gift\/add",
+                "external": false
+            }
+        ],
+        "permission_controller": "User"
+    },
+    {
+        "icon": "fab fa-bitcoin",
+        "title": "App.coin_title",
+        "url": "#",
+        "external": false,
+        "children": [
+            {
+                "title": "App.coin_subtitle",
+                "url": "#",
+                "external": false
+            },
+            {
+                "title": "App.coin_history",
+                "url": "#",
+                "external": false
+            }
+        ],
+        "permission_controller": "User"
+    },
+    {
+        "icon": "fas fa-print",
+        "title": "App.report_title",
+        "url": "#",
+        "external": false,
+        "children": [
+            {
+                "title": "App.report_post",
+                "url": "#",
+                "external": false
+            },
+            {
+                "title": "App.report_profile",
+                "url": "#",
+                "external": false
+            }
+        ],
+        "permission_controller": "User"
+    },
+    {
+        "icon": "fas fa-ticket-alt",
+        "title": "App.redeem_title",
+        "url": "#",
+        "external": false,
+        "children": [
+            {
+                "title": "App.redeem_pending",
+                "url": "#",
+                "external": false
+            },
+            {
+                "title": "App.redeem_accpeted",
+                "url": "#",
+                "external": false
+            },
+            {
+                "title": "App.redeem_decline",
+                "url": "#",
+                "external": false
+            }
+        ],
+        "permission_controller": "User"
+    },
+    {
+        "icon": "fas fa-money-bill-wave-alt",
+        "title": "App.withdraw_title",
+        "url": "#",
+        "external": false,
+        "children": [
+            {
+                "title": "App.withdraw_subtitle",
+                "url": "#",
+                "external": false
+            },
+            {
+                "title": "App.menu_add",
+                "url": "#",
+                "external": false
+            }
+        ],
+        "permission_controller": "User"
+    },
+    {
+        "divider": "App.menu_modules"
+    },
+    {
+        "divider": "App.menu_tools"
+    },
+    {
+        "icon": "fas fa-tools",
+        "title": "App.menu_page_maker",
+        "url": "tools\/maker",
+        "external": false,
+        "children": [],
+        "permission_controller": "Tools"
+    },
+    {
+        "icon": "fas fa-sitemap",
+        "title": "App.menu_menu_manager",
+        "url": "tools\/menu",
+        "external": false,
+        "children": [],
+        "permission_controller": "Tools"
+    },
+    {
+        "icon": "fas fa-network-wired",
+        "title": "App.menu_ip_manager",
+        "url": "tools\/ip",
+        "external": false,
+        "children": [],
+        "permission_controller": "Tools"
+    },
+    {
+        "icon": "fas fa-list",
+        "title": "App.menu_activity",
+        "url": "activity",
+        "external": false,
+        "children": [],
+        "permission_controller": "Activity"
+    },
+    {
+        "icon": "fas fa-sign-out-alt",
+        "title": "App.menu_logout",
+        "url": "login\/logout",
+        "external": false,
+        "children": [],
+        "permission_controller": ""
+    }
+]

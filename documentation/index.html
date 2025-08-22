@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
+<!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
+<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!-->
+<html lang="en">
+<!--<![endif]-->
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <meta name="keywords" content="">
+
+    <title>WebGuard 2.0.0 | Documentation by Eduardo Fiorini</title>
+
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+
+    <link rel="stylesheet" type="text/css" href="fonts/font-awesome-4.3.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="css/stroke.css">
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="css/animate.css">
+    <link rel="stylesheet" type="text/css" href="css/prettyPhoto.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+
+    <link rel="stylesheet" type="text/css" href="js/syntax-highlighter/styles/shCore.css" media="all">
+    <link rel="stylesheet" type="text/css" href="js/syntax-highlighter/styles/shThemeRDark.css" media="all">
+
+    <!-- CUSTOM -->
+    <link rel="stylesheet" type="text/css" href="css/custom.css">
+
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+
+<body>
+    <button onclick="topFunction()" id="myBtn" title="Go to top"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
+
+    <script>
+        var mybutton = document.getElementById("myBtn");
+        window.onscroll = function() {scrollFunction()};
+        function scrollFunction() {
+            if (document.body.scrollTop > 1000 || document.documentElement.scrollTop > 1000) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+        function topFunction() {
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+            document.documentElement.scrollTo({ top: 0, behavior: 'smooth' })
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelector('#mode').addEventListener('click',()=>{
+                document.querySelector('html').classList.toggle('dark');
+            })
+        });
+
+
+    </script>
+
+    <div id="wrapper">
+
+        <div id="mode" >
+            <div class="dark">
+                <svg aria-hidden="true" viewBox="0 0 512 512">
+                    <title>lightmode</title>
+                    <path fill="currentColor" d="M256 160c-52.9 0-96 43.1-96 96s43.1 96 96 96 96-43.1 96-96-43.1-96-96-96zm246.4 80.5l-94.7-47.3 33.5-100.4c4.5-13.6-8.4-26.5-21.9-21.9l-100.4 33.5-47.4-94.8c-6.4-12.8-24.6-12.8-31 0l-47.3 94.7L92.7 70.8c-13.6-4.5-26.5 8.4-21.9 21.9l33.5 100.4-94.7 47.4c-12.8 6.4-12.8 24.6 0 31l94.7 47.3-33.5 100.5c-4.5 13.6 8.4 26.5 21.9 21.9l100.4-33.5 47.3 94.7c6.4 12.8 24.6 12.8 31 0l47.3-94.7 100.4 33.5c13.6 4.5 26.5-8.4 21.9-21.9l-33.5-100.4 94.7-47.3c13-6.5 13-24.7.2-31.1zm-155.9 106c-49.9 49.9-131.1 49.9-181 0-49.9-49.9-49.9-131.1 0-181 49.9-49.9 131.1-49.9 181 0 49.9 49.9 49.9 131.1 0 181z"></path>
+                </svg>
+            </div>
+            <div class="light">
+                <svg aria-hidden="true" viewBox="0 0 512 512">
+                    <title>darkmode</title>
+                    <path fill="currentColor" d="M283.211 512c78.962 0 151.079-35.925 198.857-94.792 7.068-8.708-.639-21.43-11.562-19.35-124.203 23.654-238.262-71.576-238.262-196.954 0-72.222 38.662-138.635 101.498-174.394 9.686-5.512 7.25-20.197-3.756-22.23A258.156 258.156 0 0 0 283.211 0c-141.309 0-256 114.511-256 256 0 141.309 114.511 256 256 256z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <section id="top" class="section docs-heading">
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="big-title text-center">
+                            <img src="images/logo.png"/>
+                            <h4>WebGuard - Advanced PHP Login and User Management</h4>
+                            <p class="lead">Version 2.0.0</p>
+                        </div>
+                        <!-- end title -->
+                    </div>
+                    <!-- end 12 -->
+                </div>
+                <!-- end row -->
+
+                <hr>
+
+            </section>
+            <!-- end section -->
+
+            <div class="row">
+
+                <div class="col-md-3">
+                    <nav class="docs-sidebar" data-spy="affix" data-offset-top="300" data-offset-bottom="200" role="navigation">
+                        <ul class="nav">
+                            <li><a href="#line1">How to Install</a></li>
+                            <li><a href="#line12">How to Install (LocalHost)</a></li>
+                            <li><a href="#line19">How to Install (In Folder)</a></li>
+                            <li><a href="#line20">How to Install (CI4 Native)</a></li>
+                            <li><a href="#line13">How to use the Rest API</a></li>
+                            <li><a href="#line14">How to Create Rest API</a></li>
+                            <li><a href="#line15">How to Create CRUD</a></li>
+                            <li><a href="#line16">How to Create Language</a></li>
+                            <li><a href="#line18">How to Create Add-on</a></li>
+                            <li><a href="#line22">How to Activate 2FA</a></li>
+                            <li><a href="#line23">How to Activate oAuth</a></li>
+                            <li><a href="#line17">Codeigniter 4 Course (Free)</a></li>
+                            <li><a href="#line2">Framework Documentation</a></li>
+                            <li><a href="#line3">Support Desk</a></li>
+                            <li><a href="#line4">Project Updates</a></li>
+                        </ul>
+                    </nav >
+                </div>
+                <div class="col-md-9">
+                    <section class="welcome">
+
+                        <div class="row">
+                            <div class="col-md-12 left-align">
+                               <h2 class="dark-text">Introduction<hr></h2>
+                                <div class="row">
+
+                                    <div class="col-md-12 full">
+                                        <div class="intro1">
+                                            <ul>
+                                                <li><strong>Item Name : </strong>WebGuard - Advanced PHP Login and User Management</li>
+                                                <li><strong>Item Version : </strong> v2.0.0</li>
+                                                <li><strong>Author  : </strong> <a href="https://codecanyon.net/user/eduardofiorini" target="_blank">Eduardo Fiorini</a></li>
+                                                <li><strong>Support : </strong> <a href="https://eduardofiorini.bolddesk.com/" target="_blank">eduardofiorini.bolddesk.com</a></li>
+                                                <li><strong>Demonstration : </strong> <a href="https://webguard.eduardofiorini.com/" target="_blank">webguard.eduardofiorini.com</a></li>
+                                            </ul>
+                                        </div>
+
+                                        <hr>
+                                        <div>
+                                            <p><strong>WebGuard – Advanced PHP Login and User Management</strong> is a PHP application, written on CodeIgniter 4 framework with mysql database, which allows you to better manage your users and permissions. The application is also a useful script for developers who want to save many development hours when creating a framework from scratch.</p>
+                                            <p>It was designed to meet all user management needs, control permissions and following good development practices and data security, using framework and components always updated in the latest version.</p>
+                                            <h4>Requirements</h4>
+                                            <p>You will need the following sofwares to customize this system.</p>
+                                            <ol>
+                                                <li>Code Editing Software (eg: PhpStorm, Visual Studio Code, Sublime Text or Notepad++)</li>
+                                                <li>Web Browser for testing (eg: Google Chrome or Mozilla Firefox)</li>
+                                                <li>FTP Tool to upload files to Server (eg: <a href="https://filezilla-project.org/download.php?type=client" target="_blank">FileZilla</a>) </li>
+                                                <li>You will need web service with Apache, Nginx or IIS, MySql or MariaDB, Php 7.4 or higher.</li>
+                                                <li>
+                                                    Some hosting and cloud tips:
+                                                    <ul>
+                                                        <li><a href="https://m.do.co/c/46f4e483b886"><i class="fa fa-external-link" aria-hidden="true"></i> Digital Ocean</a></li>
+                                                        <li><a href="https://app.cloudcone.com/?ref=710"><i class="fa fa-external-link" aria-hidden="true"></i> CloudCone</a></li>
+                                                        <li><a href="https://www.umbler.com/br/seja-bem-vindo?a=9jv2o9yk"><i class="fa fa-external-link" aria-hidden="true"></i> Umbler</a></li>
+                                                        <li><a href="https://hostoo.io/?ref=5fe39460bb15df8b25728ac069cd7a6f"><i class="fa fa-external-link" aria-hidden="true"></i> Hostoo</a></li>
+                                                    </ul>
+                                                </li>
+                                            </ol>
+
+                                            <div class="intro2 clearfix">
+                                                <p><i class="fa fa-exclamation-triangle"></i> Be careful when editing or customizing source code. If not edited correctly, the source code can break completely and introduce errors.
+                                                    <br> No support is provided for faulty customization.
+                                                </p>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!-- end row -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="line1" class="section">
+
+                        <div class="row">
+                            <div class="col-md-12 left-align">
+                                <h2 class="dark-text">How to Install <hr></h2>
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p>The installation of the system using the installer is very simple, just follow the step by step below:</p>
+                                <ul>
+                                    <li><strong>Step 1</strong> - Copy the SourceCode.zip file to your hosting.</li>
+                                    <li><strong>Step 2</strong> - Unzip at the root of your hosting.</li>
+                                    <li><strong>Step 3</strong> - Create a database on your hosting.</li>
+                                    <li><strong>Step 4</strong> - Go to the website and you will see the installer screen. Similar to the image below.</li>
+                                </ul>
+
+                                <h4>WebGuard Installer</h4>
+                                <p><strong>1- Validation</strong> - Check that all statuses are checked, if not, you need to correct to proceed with the installation. Click next to continue installation.</p>
+                                <img src="images/upload/screen_5.png">
+                                <p><strong>2 - Configuration</strong> - In this session, define the database, user and purchase code information in order to proceed.</p>
+                                <img src="images/upload/screen_6.png">
+                                <p><strong>3 - Finished</strong> -  Your system has been successfully installed, don't forget to delete the installer folder in "<strong>public/install</strong>".</p>
+                                <img src="images/upload/screen_7.png">
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                    </section>
+                    <!-- end section -->
+
+                    <section id="line12" class="section">
+
+                        <div class="row">
+                            <div class="col-md-12 left-align">
+                                <h2 class="dark-text">How to Install (LocalHost) <hr></h2>
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p>For installation on the local machine we recommend using <strong>WampServer</strong> or <strong>Xampp</strong>.</p>
+                                
+                                <h4>How to install on WampServer <hr></h4>
+                                <ul>
+                                    <li><strong>Step 1</strong> - Download WampServer on your computer.</li>
+                                    <li><strong>Step 2</strong> - Install and configure WampServer following the video tutorial.</li>
+                                    <li><strong>Step 3</strong> - To run the system locally you need to configure a VirtualHost following the video tutorial.</li>
+                                    <li><strong>Step 4</strong> - Now just follow the standard system installation using the system installer.</li>
+                                </ul>
+
+                                <p><strong>1 - Download WampServer</strong><br><a href="https://www.wampserver.com/en/" target="_blank">https://www.wampserver.com/en/</a></p>
+                                
+                                <p><strong>2 - Install and Configure WampServer</strong></p>
+                                <div class="media">
+                                    <div class="fluid-width-video-wrapper" style="padding-top: 56.25%;"><iframe src="https://www.youtube.com/embed/7gMplrbDZJs" frameborder="0" allowfullscreen="" id="fitvid0"></iframe></div>
+                                </div>
+
+                                <p><strong>3 - Create VirtualHost in WampServer</strong></p>
+                                <div class="media">
+                                    <div class="fluid-width-video-wrapper" style="padding-top: 56.25%;"><iframe src="https://www.youtube.com/embed/-F_4JPohbcs" frameborder="0" allowfullscreen="" id="fitvid1"></iframe></div>
+                                </div>
+
+                                <p><strong>4 - System Installer</strong><br><a href="#line1"> Click here </a> to see the step by step</p>
+                                
+                                <h4>How to install on Xampp <hr></h4>
+                                <ul>
+                                    <li><strong>Step 1</strong> - Download Xampp on your computer.</li>
+                                    <li><strong>Step 2</strong> - Install and configure Xampp following the video tutorial.</li>
+                                    <li><strong>Step 3</strong> - To run the system locally you need to configure a VirtualHost following the video tutorial.</li>
+                                    <li><strong>Step 4</strong> - Now just follow the standard system installation using the system installer.</li>
+                                </ul>
+
+                                <p><strong>1 - Download Xampp</strong><br><a href="https://www.apachefriends.org/" target="_blank">https://www.apachefriends.org/</a></p>
+                                
+                                <p><strong>2 - Install and Configure Xampp</strong></p>
+                                <div class="media">
+                                    <div class="fluid-width-video-wrapper" style="padding-top: 56.25%;"><iframe src="https://www.youtube.com/embed/O6T8YPUmyj8" frameborder="0" allowfullscreen="" id="fitvid2"></iframe></div>
+                                </div>
+
+                                <p><strong>3 - Create VirtualHost in Xampp</strong></p>
+                                <div class="media">
+                                    <div class="fluid-width-video-wrapper" style="padding-top: 56.25%;"><iframe src="https://www.youtube.com/embed/d90VoXEgEV8" frameborder="0" allowfullscreen="" id="fitvid3"></iframe></div>
+                                </div>
+
+                                <p><strong>4 - System Installer</strong><br><a href="#line1"> Click here </a> to see the step by step</p>
+
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                    </section>
+                    <!-- end section -->
+
+                    <section id="line19" class="section">
+
+                        <div class="row">
+                            <div class="col-md-12 left-align">
+                                <h2 class="dark-text">How to Install (In Folder)<hr></h2>
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p>Installing the system within a folder is very simple to configure, just follow the steps below:</p>
+                                <ul>
+                                    <li><strong>Step 1</strong> - Copy the SourceCode.zip file to your hosting.</li>
+                                    <li><strong>Step 2</strong> - Unzip at the root of your hosting.</li>
+                                    <li><strong>Step 3</strong> - Create a database on your hosting.</li>
+                                    <li><strong>Step 3</strong> - Open the "Index.php" file in the root of the project.</li>
+                                    <li><strong>Step 4</strong> - Look for the line <strong>"require FCPATH . '/system/app/Config/Paths.php';"</strong></li>
+                                    <li><strong>Step 5</strong> - Edit with your folder name, example: <strong>"require FCPATH . '/my_folder/system/app/Config/Paths.php';"</strong></li>
+                                    <li><strong>Step 6</strong> - Now just follow the standard installation, <a href="#line1">click here!</a></li>
+                                    <li><strong>Step 7</strong> - After installation, open the <strong>"../system/.env"</strong> file and edit the <strong>"app.baseURL"</strong> line with the correct URL and subfolder.</li>
+                                </ul>
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                    </section>
+                    <!-- end section -->
+
+                    <section id="line20" class="section">
+
+                        <div class="row">
+                            <div class="col-md-12 left-align">
+                                <h2 class="dark-text">How to Install (CI4 Native)<hr></h2>
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p>This is the native version of the project with the standard Codeigniter 4 framework. We recommend using this version only for experienced developers as it does not have an installer like the other version.</p>
+                                <p>Running the local project is very simple, just follow the step by step below:</p>
+                                <ul>
+                                    <li><strong>Step 1</strong> - Copy the Native.zip file to your directory.</li>
+                                    <li><strong>Step 2</strong> - Unzip the zipped file.</li>
+                                    <li><strong>Step 3</strong> - Create a new MySql database.</li>
+                                    <li><strong>Step 4</strong> - Open the .env file in the project root and enter the database settings.</li>
+                                    <li><strong>Step 5</strong> - Open the console in the project folder and run the <strong>"php spark migrate"</strong> command to create the database structure.</li>
+                                    <li><strong>Step 6</strong> - Still in the console, run the command <strong>"php spark db:seed DataSeeder"</strong> to insert data into the database.</li>
+                                    <li><strong>Step 7</strong> - Still in the console, run the command <strong>"php spark serve"</strong>, the project will be started at the default url <strong>"https://localhost:8080"</strong>.</li>
+                                    <li><strong>Step 8</strong> - To access, use the default username <strong>"admin@admin.com"</strong> and the password <strong>"12345678"</strong></li>
+                                    <li><strong>Step 9</strong> - For more information, see the official framework documentation, <a href="https://codeigniter4.github.io/CodeIgniter4/" target="_blank">click here!</a></li>
+                                </ul>
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                    </section>
+                    <!-- end section -->
+
+                    <section id="line13" class="section">
+
+                    <div class="row">
+                        <div class="col-md-12 left-align">
+                            <h2 class="dark-text">How to use the Rest API <hr></h2>
+                        </div>
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p>We recommend using <strong>Postman</strong> to test the rest api.</p>
+                            
+                            <h4>How to install Postman <hr></h4>
+                            <ul>
+                                <li><strong>Step 1</strong> - Download Postman on your computer.</li>
+                                <li><strong>Step 2</strong> - Install and configure Postman following the video tutorial.</li>
+                                <li><strong>Step 3</strong> - Download and import the collection into Postman.</li>
+                            </ul>
+
+                            <p><strong>1 - Download Postman</strong><br><a href="https://www.postman.com/downloads/" target="_blank">https://www.postman.com/downloads/</a></p>
+                            
+                            <p><strong>2 - Install and Configure Postman</strong></p>
+                            <div class="media">
+                                <div class="fluid-width-video-wrapper" style="padding-top: 56.25%;"><iframe src="https://www.youtube.com/embed/3eHJkcA8mTs" frameborder="0" allowfullscreen="" id="fitvid0"></iframe></div>
+                            </div>
+
+                            <p><strong>3 - Download API Collection</strong><br>
+                            Open the system and go to the tabs:<br>
+                            General > Api > Download Postman Collection
+                            </p>
+                            <p>Below you can configure API usage settings, assign permissions and download the endpoint collection to PostMan.</p>
+                            <img src="images/upload/Screenshot_1.png" height="350">
+                            <p>Below shows how to assign API permissions to user groups.</p>
+                            <img src="images/upload/Screenshot_2.png" height="350">
+
+                            <h4>Check API Status <hr></h4>
+                            <p>To check the status of the service, just consult the example below:</p>
+                            <img src="images/upload/screen_9.png" width="1000">
+
+                            <h4>Get JWT Token 🔒 <hr></h4>
+                            <p>How to get JWT token to access blocked methods, just follow the example below:</p>
+                            <img src="images/upload/screen_10.png" width="1000">
+
+                            <h4>Authenticate a blocked method 🔓 <hr></h4>
+                            <p>To authenticate a blocked method, you need to get the JWT token and set it as shown in the example below:</p>
+                            <img src="images/upload/screen_11.png" width="1000">
+
+                            <h4>Return XML instead of JSON <hr></h4>
+                            <p>Open your "<strong>.env</strong>" file inside "<strong>/system/.env</strong>" and change the variable <strong>api.return = 'json'</strong> to <strong>api.return = 'xml'</strong>.</p>
+                        </div>
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+
+                    </section>
+                    <!-- end section -->
+
+                    <section id="line14" class="section">
+
+                    <div class="row">
+                        <div class="col-md-12 left-align">
+                            <h2 class="dark-text">How to create a Rest API <hr></h2>
+                        </div>
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p>To enable the controllers to be public and not pass the login security validation, just follow the steps below:</p>
+                            
+                            <h4>How to create public controllers <hr></h4>
+                            <ul>
+                                <li><strong>Step 1</strong> - Create a controller and a view normally.</li>
+                                <li><strong>Step 2</strong> - Open the file in "<strong>/system/app/Filters/LoginAuthFilter.php</strong>".</li>
+                                <li><strong>Step 3</strong> - In the "<strong>ignoreListController()</strong>" function add the name of your controller.</li>
+                            </ul>
+
+                            <p>The example below demonstrates adding a new controller named "Welcome".<br>Whenever you want to add a controller that will be public, just include it in the list below:</p>   
+                            <pre class="brush: html; highlight: [2,4]">
+                                &lt;?php
+                                    public function ignoreListController(){
+                                        return [
+                                            '',
+                                            'Welcome'
+                                        ];
+                                    }
+                                ?&gt;   
+                            </pre>
+
+                            <p>If you want to make this new controller the main controller when starting the system, just open the Routes.php file at:<br>
+                            <strong>/system/app/config/Routes.php</strong><br>
+                            In the example below, the references to the "Home" controller were commented and the "Welcome" controller was defined as the main controller.
+                            </p>   
+                            <pre class="brush: html; highlight: [2,4]">
+                                &lt;?php
+                                namespace Config;
+
+                                // Create a new instance of our RouteCollection class.
+                                $routes = Services::routes();
+                                
+                                // Load the system's routing file first, so that the app and ENVIRONMENT
+                                // can override as needed.
+                                if (file_exists(SYSTEMPATH . 'Config/Routes.php')) {
+                                    require SYSTEMPATH . 'Config/Routes.php';
+                                }
+                                
+                                /*
+                                 * --------------------------------------------------------------------
+                                 * Router Setup
+                                 * --------------------------------------------------------------------
+                                 */
+                                $routes-&gt;setDefaultNamespace('App\Controllers');
+                                //$routes-&gt;setDefaultController('Home');
+                                $routes-&gt;setDefaultController('Welcome');
+                                $routes-&gt;setDefaultMethod('index');
+                                $routes-&gt;setTranslateURIDashes(false);
+                                $routes-&gt;set404Override();
+                                $routes-&gt;setAutoRoute(true);
+                                
+                                /*
+                                 * --------------------------------------------------------------------
+                                 * Route Definitions
+                                 * --------------------------------------------------------------------
+                                 */
+                                
+                                // We get a performance increase by specifying the default
+                                // route since we don't have to scan directories.
+                                
+                                //WEB ROUTER ------------------------------------------------------
+                                //------------------------------------------------------------------
+                                //$routes-&gt;get('/', 'Home::index');
+                                $routes-&gt;get('/', 'Welcome::index');
+                                $routes-&gt;get('lang/{locale}', 'Language::index');
+                                
+                                //API ROUTER ------------------------------------------------------
+                                //------------------------------------------------------------------
+                                $routes-&gt;get('api/','Api::index');
+                                $routes-&gt;get('api/status','Api::status');
+                                $routes-&gt;post('api/signIn','Api::signIn');
+                                
+                                //API ROUTER USER ------------------------------------------------------
+                                //------------------------------------------------------------------
+                                $routes-&gt;get('api/user/','Api::user/all');
+                                $routes-&gt;get('api/user/(:segment)','Api::user/id/$1');
+                                $routes-&gt;post('api/user/','Api::user/add');
+                                $routes-&gt;put('api/user/(:segment)','Api::user/edit/$1');
+                                $routes-&gt;delete('api/user/(:segment)','Api::user/delete/$1');
+                                
+                                
+                                /*
+                                 * --------------------------------------------------------------------
+                                 * Additional Routing
+                                 * --------------------------------------------------------------------
+                                 *
+                                 * There will often be times that you need additional routing and you
+                                 * need it to be able to override any defaults in this file. Environment
+                                 * based routes is one such time. require() additional route files here
+                                 * to make that happen.
+                                 *
+                                 * You will have access to the $routes object within that file without
+                                 * needing to reload it.
+                                 */
+                                if (file_exists(APPPATH . 'Config/' . ENVIRONMENT . '/Routes.php')) {
+                                    require APPPATH . 'Config/' . ENVIRONMENT . '/Routes.php';
+                                }
+                                ?&gt;   
+                            </pre>
+
+                        </div>
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+
+                    </section>
+                    <!-- end section -->
+                
+                    <section id="line15" class="section">
+
+                    <div class="row">
+                        <div class="col-md-12 left-align">
+                            <h2 class="dark-text">How to create a CRUD <hr></h2>
+                        </div>
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p>To enable the controllers to be public and not pass the login security validation, just follow the steps below:</p>
+                            
+                            <h4>How to create public controllers <hr></h4>
+                            <ul>
+                                <li><strong>Step 1</strong> - Create a table in the database.</li>
+                                <li><strong>Step 2</strong> - Create a model.</li>
+                                <li><strong>Step 3</strong> - Create a controller.</li>
+                                <li><strong>Step 4</strong> - Create a view.</li>
+                            </ul>
+
+                            <p>Let's create a general to-do list example.</p>  
+
+                            <h4>1 - Create a table in the database <hr></h4>
+                            <p>Inside the mysql database add your table eg:</p>   
+                            <pre class="brush: html; highlight: [2,4]">
+                                CREATE TABLE `task` (
+                                    `id_task` int(11) NOT NULL AUTO_INCREMENT,
+                                    `title` varchar(150) COLLATE latin1_general_ci NOT NULL,
+                                    `description` text COLLATE latin1_general_ci NOT NULL,
+                                    `created_at` timestamp NOT NULL,
+                                    `updated_at` timestamp NOT NULL ON UPDATE CURRENT_TIMESTAMP,
+                                    PRIMARY KEY (`id_task`)
+                                  ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;                                  
+                            </pre>
+
+                            <h4>2 - Create a model <hr></h4>
+                            <p>Inside the Models folder create the TaskModel.php</p>   
+                            <pre class="brush: html; highlight: [2,4]">
+                                &lt;?php
+                                namespace App\Models;
+
+                                class TaskModel extends BaseModel
+                                {
+                                    protected $table = 'task';
+                                    protected $primaryKey = 'id_task';
+                                    protected $allowedFields = [
+                                        'title',
+                                        'description'
+                                    ];
+                                    protected $useTimestamps = true;
+                                    protected $createdField  = 'created_at';
+                                    protected $updatedField  = 'updated_at';
+                                }
+                                ?&gt;   
+                            </pre>
+
+                            <h4>3 - Create a controller <hr></h4>
+                            <p>Inside the Controllers folder create the Task.php</p>   
+                            <pre class="brush: html; highlight: [2,4]">
+                                &lt;?php
+                                namespace App\Controllers;
+
+                                use App\Models\TaskModel;
+                                
+                                class Task extends BaseController
+                                {
+                                    private $task_model;
+                                
+                                    function __construct()
+                                    {
+                                        $this->task_model = new TaskModel();
+                                    }
+                                
+                                    public function index()
+                                    {
+                                        $data['title'] = [
+                                            'module' => 'Task List',
+                                            'page'   => 'All Tasks',
+                                            'icon'  => 'fas fa-tasks'
+                                        ];
+                                
+                                        $data['breadcrumb'] = [
+                                            ['title' => 'Dashboard', 'route' => "/home", 'active' => false],
+                                            ['title' => 'Task List', 'route'  => "", 'active' => true]
+                                        ];
+                                
+                                        $data['btn_add'] = [
+                                            'title' => 'Add New Task',
+                                            'route'   => '/task/add',
+                                            'class'   => 'btn btn-lg btn-primary float-md-right',
+                                            'icon'  => 'fas fa-plus'
+                                        ];
+                                
+                                        $table = new \CodeIgniter\View\Table([
+                                            'table_open' => '&lt;table id="table-grid" class="table"&gt;'
+                                        ]);
+                                
+                                        $table->setHeading('Title','Created at');
+                                
+                                        $data['grid'] = $this->task_model->select('title, created_at, id_task AS options')
+                                            ->orderBy('created_at','DESC')
+                                            ->findAll();
+                                
+                                        foreach ($data['grid'] as $key =&gt; $value){
+                                            $id = $data['grid'][$key]['options'];
+                                            $data['grid'][$key]['options'] = ''.
+                                                '&lt;div class="btn-group mr-1 mb-1" xmlns="http://www.w3.org/1999/html"&gt;
+                                                    &lt;button type="button" class="btn btn-primary btn-block dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"&gt;
+                                                        Options
+                                                    &lt;/button&gt;
+                                                    &lt;div class="dropdown-menu"&gt;
+                                                        &lt;a class="dropdown-item" href="/task/edit/'.$id.'"&gt;&lt;i class="fas fa-edit"&gt;&lt;/i&gt; Edit&lt;/a&gt;
+                                                        &lt;button class="dropdown-item" onclick="delete_task(\''.$id.'\');"&gt;&lt;i class="fas fa-trash"&gt;&lt;/i&gt; Delete&lt;/button&gt;
+                                                    &lt;/div&gt;
+                                                    &lt;/div&gt;
+                                                ';
+                                        }
+
+                                        $data['table'] = $table;
+                                
+                                        echo view(getenv('theme.path').'main/header');
+                                        echo view(getenv('theme.path').'form/task/index',$data);
+                                        echo view(getenv('theme.path').'main/footer');
+                                    }
+                                
+                                    public function add()
+                                    {
+                                        helper('form');
+                                
+                                        $data['title'] = [
+                                            'module' => 'Add Task',
+                                            'page'   => 'Add Task',
+                                            'icon'  => 'far fa-plus-square'
+                                        ];
+                                
+                                        $data['breadcrumb'] = [
+                                            ['title' => 'Dashboard', 'route' => "/home", 'active' => false],
+                                            ['title' => 'List Task', 'route' => "/task", 'active' => false],
+                                            ['title' => 'Add Task', 'route'  => "", 'active' => true]
+                                        ];
+                                
+                                        $data['btn_return'] = [
+                                            'title' => 'Come Back',
+                                            'route'   => '/task',
+                                            'class'   => 'btn btn-dark mr-1',
+                                            'icon'  => 'fas fa-angle-left'
+                                        ];
+                                
+                                        $data['btn_submit'] = [
+                                            'title' => 'Save',
+                                            'route'   => '',
+                                            'class'   => 'btn btn-primary mr-1',
+                                            'icon'  => 'fas fa-save'
+                                        ];
+                                
+                                        echo view(getenv('theme.path').'main/header');
+                                        echo view(getenv('theme.path').'form/task/form',$data);
+                                        echo view(getenv('theme.path').'main/footer');
+                                    }
+                                
+                                    public function edit($token=null)
+                                    {
+                                        if(empty($token)){
+                                            return redirect()->to('/task');
+                                        }
+                                
+                                        helper('form');
+                                
+                                        $data['title'] = [
+                                            'module' => 'Edit Task',
+                                            'page'   => 'Edit Task',
+                                            'icon'  => 'fas fa-edit'
+                                        ];
+                                
+                                        $data['breadcrumb'] = [
+                                            ['title' => 'Dashboard', 'route' => "/home", 'active' => false],
+                                            ['title' => 'List Task', 'route' => "/task", 'active' => false],
+                                            ['title' => 'Edit Task', 'route'  => "", 'active' => true]
+                                        ];
+                                
+                                        $data['btn_return'] = [
+                                            'title' => 'Come Back',
+                                            'route'   => '/task',
+                                            'class'   => 'btn btn-dark mr-1',
+                                            'icon'  => 'fas fa-angle-left'
+                                        ];
+                                
+                                        $data['btn_submit'] = [
+                                            'title' => 'Save',
+                                            'route'   => '',
+                                            'class'   => 'btn btn-primary mr-1',
+                                            'icon'  => 'fas fa-save'
+                                        ];
+                                
+                                        $data['obj'] = $this->task_model->where('id_task', $token)->first();
+                                        if($data['obj']==null){
+                                            return redirect()->to('/task');
+                                        }
+                                
+                                        echo view(getenv('theme.path').'main/header');
+                                        echo view(getenv('theme.path').'form/task/form',$data);
+                                        echo view(getenv('theme.path').'main/footer');
+                                    }
+                                
+                                    public function store()
+                                    {
+                                        $session = session();
+                                        helper('form');
+                                
+                                        $rules = [
+                                            'title'        => 'required',
+                                            'description'  => 'required'
+                                        ];
+                                
+                                        $rules_error = [
+                                            'title' => [
+                                                'required' => 'Title field is required.',
+                                            ],
+                                            'description' => [
+                                                'required' => 'Description field is required',
+                                            ]
+                                        ];
+                                
+                                        if ($this->validate($rules,$rules_error)){
+                                            if(empty($this->request->getPost('id_task'))){
+                                                $this->task_model->save([
+                                                    'id_task' => null,
+                                                    'title' => $this->request->getPost('title'),
+                                                    'description' => $this->request->getPost('description')
+                                                ]);
+                                                $session->setFlashdata('sweet', ['success','Added successfully!']);
+                                                return redirect()->to('/task');
+                                            }else{
+                                                $this->task_model->save([
+                                                    'id_task' => $this->request->getPost('id_task'),
+                                                    'title' => $this->request->getPost('title'),
+                                                    'description' => $this->request->getPost('description')
+                                                ]);
+                                                $session->setFlashdata('sweet', ['success','Successfully edited!']);
+                                                return redirect()->to('/task');
+                                            }
+                                        }else{
+                                            $session->setFlashdata('error','error');
+                                            $this->add();
+                                        }
+                                    }
+                                
+                                    public function delete($id)
+                                    {
+                                        $session = session();
+                                        if(!empty($session->get('token'))){
+                                            $this->task_model->where('id_task', $id)->delete();
+                                            $session->setFlashdata('sweet', ['success','Successfully deleted!']);
+                                            return redirect()->to('/task');
+                                        }else{
+                                            return redirect()->to('/login');
+                                        }
+                                    }
+                                }
+                                ?&gt;   
+                            </pre>
+
+                            <h4>4 - Create a view <hr></h4>
+                            <p>Inside the Views/themes/focus2/form/ folder create the "task" folder and inside it create two index.php and form.php files</p>
+                            <span><strong>index.php</strong></span>   
+                            <pre class="brush: html; highlight: [2,4]">
+                                &lt;!--Content Body--&gt;
+                                &lt;div class="content-body"&gt;
+                                    &lt;div class="container-fluid"&gt;
+                                        &lt;div class="row page-titles mx-0"&gt;
+                                            &lt;div class="col-sm-6 p-md-0"&gt;
+                                                &lt;div class="welcome-text"&gt;
+                                                    &lt;h4&gt;&lt;i class="&lt;?= $title['icon']??'' ?&gt;"&gt;&lt;/i&gt; &lt;?= $title['module']??'' ?&gt;&lt;/h4&gt;
+                                                    &lt;span class="ml-1"&gt;&lt;?= $title['page']??'' ?&gt;&lt;/span&gt;
+                                                &lt;/div&gt;
+                                            &lt;/div&gt;
+                                            &lt;div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex"&gt;
+                                                &lt;ol class="breadcrumb"&gt;
+                                                    &lt;?php foreach ($breadcrumb??[] as $item) : ?&gt;
+                                                        &lt;?php if (!$item['active']) : ?&gt;
+                                                            &lt;li class="breadcrumb-item"&gt;&lt;a href="&lt;?= $item['route'] ?&gt;"&gt;&lt;?= $item['title'] ?&gt;&lt;/a&gt;&lt;/li&gt;
+                                                        &lt;?php else : ?&gt;
+                                                            &lt;li class="breadcrumb-item active"&gt;&lt;?= $item['title'] ?&gt;&lt;/li&gt;
+                                                        &lt;?php endif; ?&gt;
+                                                    &lt;?php endforeach; ?&gt;
+                                                &lt;/ol&gt;
+                                            &lt;/div&gt;
+                                        &lt;/div&gt;
+                                
+                                        &lt;div class="row"&gt;
+                                            &lt;div class="col-12"&gt;
+                                                &lt;div class="card"&gt;
+                                                    &lt;div class="card-header row"&gt;
+                                                        &lt;div class="col-sm-6"&gt;
+                                                            &lt;h4 class="card-title"&gt;&lt;?= $title['page']??'' ?&gt;&lt;/h4&gt;
+                                                        &lt;/div&gt;
+                                                        &lt;div class="col-sm-6 justify-content-sm-end mt-2 mt-sm-0 d-flex"&gt;
+                                                            &lt;a href="&lt;?= $btn_add['route']??'#'?&gt;" class="&lt;?= $btn_add['class']??''?&gt;"&gt;
+                                                                &lt;i class="&lt;?= $btn_add['icon']??'' ?&gt;"&gt;&lt;/i&gt; &lt;?= $btn_add['title']??'' ?&gt;
+                                                            &lt;/a&gt;
+                                                        &lt;/div&gt;
+                                                    &lt;/div&gt;
+                                                    &lt;div class="card-body"&gt;
+                                                        &lt;div class="table-responsive"&gt;
+                                                            &lt;?php
+                                                            use CodeIgniter\View\Table;
+                                                            $table = $table??new Table();
+                                                            echo $table-&gt;generate($grid??[]);
+                                                            ?&gt;
+                                                        &lt;/div&gt;
+                                                    &lt;/div&gt;
+                                                &lt;/div&gt;
+                                            &lt;/div&gt;
+                                        &lt;/div&gt;
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+                                &lt;!-- Required vendors --&gt;
+                                &lt;script src="/themes/focus2/vendor/global/global.min.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/js/quixnav-init.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/js/custom.min.js"&gt;&lt;/script&gt;
+                                &lt;!-- Datatable --&gt;
+                                &lt;script src="/themes/focus2/vendor/datatables/js/jquery.dataTables.min.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/vendor/pickers/daterange/moment.min.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/vendor/datatables/js/dataTables.datetime.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/vendor/datatables/js/dataTables.buttons.min.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/vendor/datatables/js/buttons.bootstrap4.min.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/vendor/datatables/js/jszip.min.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/vendor/datatables/js/pdfmake.min.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/vendor/datatables/js/vfs_fonts.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/vendor/datatables/js/buttons.html5.min.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/vendor/datatables/js/buttons.print.min.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/vendor/datatables/js/buttons.colVis.min.js"&gt;&lt;/script&gt;
+                                &lt;!-- Alert --&gt;
+                                &lt;script src="/themes/focus2/vendor/sweetalert2/dist/sweetalert2.min.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/vendor/toastr/js/toastr.min.js"&gt;&lt;/script&gt;
+                                &lt;!-- Custom --&gt;
+                                &lt;script src="/assets/js/main.js"&gt;&lt;/script&gt;
+                                &lt;script&gt;
+                                    $(document).ready(function () {
+                                        "use strict";
+                                        let data = [
+                                            {
+                                                targets: 1,
+                                                render: $.fn.dataTable.render.moment('YYYY-MM-DD HH:mm:ss','&lt;?=momentDateTimeJS()?&gt;')
+                                            }
+                                        ];
+                                        let order = [[0, "asc"]];
+                                        let translate = '/themes/focus2/vendor/datatables/locales/&lt;?=langJS()?&gt;.json';
+                                        let button = ["&lt;?=lang("App.global_copy")?&gt;","&lt;?=lang("App.global_print")?&gt;","&lt;?=lang("App.global_excel")?&gt;","&lt;?=lang("App.global_pdf")?&gt;"];
+                                        loadDataTable('table-grid', '', translate, true, true, order, data, button);
+                                    });
+                                    function delete_task(id){
+                                        "use strict";
+                                        swal({
+                                            title: "Are you sure you want to delete?",
+                                            text: "You will not be able to retrieve this information!",
+                                            type: "warning",
+                                            showCancelButton: !0,
+                                            confirmButtonColor: "#f34141",
+                                            confirmButtonText: "Yes, Delete!",
+                                            cancelButtonText: "Cancel",
+                                            closeOnConfirm: !1
+                                        }).then(function(isConfirm) {
+                                            console.log(isConfirm);
+                                            if (isConfirm.value) {
+                                                window.location.href = '/task/delete/'+id;
+                                            }
+                                        })
+                                    }
+                                &lt;/script&gt;
+                                &lt;?= sweetAlert() ?&gt; 
+                            </pre>
+
+                            <span><strong>form.php</strong></span>   
+                            <pre class="brush: html; highlight: [2,4]">
+                                &lt;!--Content Body--&gt;
+                                &lt;div class="content-body"&gt;
+                                    &lt;div class="container-fluid"&gt;
+                                        &lt;div class="row page-titles mx-0"&gt;
+                                            &lt;div class="col-sm-6 p-md-0"&gt;
+                                                &lt;div class="welcome-text"&gt;
+                                                    &lt;h4&gt;&lt;i class="&lt;?= $title['icon']??'' ?&gt;"&gt;&lt;/i&gt; &lt;?= $title['module']??'' ?&gt;&lt;/h4&gt;
+                                                    &lt;span class="ml-1"&gt;&lt;?= $title['page']??'' ?&gt;&lt;/span&gt;
+                                                &lt;/div&gt;
+                                            &lt;/div&gt;
+                                            &lt;div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex"&gt;
+                                                &lt;ol class="breadcrumb"&gt;
+                                                    &lt;?php foreach ($breadcrumb??[] as $item) : ?&gt;
+                                                        &lt;?php if (!$item['active']) : ?&gt;
+                                                            &lt;li class="breadcrumb-item"&gt;&lt;a href="&lt;?= $item['route'] ?&gt;"&gt;&lt;?= $item['title'] ?&gt;&lt;/a&gt;&lt;/li&gt;
+                                                        &lt;?php else : ?&gt;
+                                                            &lt;li class="breadcrumb-item active"&gt;&lt;?= $item['title'] ?&gt;&lt;/li&gt;
+                                                        &lt;?php endif; ?&gt;
+                                                    &lt;?php endforeach; ?&gt;
+                                                &lt;/ol&gt;
+                                            &lt;/div&gt;
+                                        &lt;/div&gt;
+                                        &lt;div class="row"&gt;
+                                            &lt;div class="col-12"&gt;
+                                                &lt;div class="card"&gt;
+                                                    &lt;div class="card-header"&gt;
+                                                        &lt;h4 class="card-title"&gt;&lt;?= $title['page']??'' ?&gt;&lt;/h4&gt;
+                                                    &lt;/div&gt;
+                                                    &lt;div class="card-body"&gt;
+                                                        &lt;?= formAlert() ?&gt;
+                                                        &lt;form class="form" action="/task/store" method="post"&gt;
+                                                            &lt;?= csrf_field() ?&gt;
+                                                            &lt;input type="hidden" name="id_task" value="&lt;?= (isset($obj)) ? $obj['id_task'] : set_value('id_task') ?&gt;"&gt;
+                                                            &lt;div class="form-body"&gt;
+                                                                &lt;div class="row"&gt;
+                                                                    &lt;div class="col-md-12"&gt;
+                                                                        &lt;div class="form-group"&gt;
+                                                                            &lt;label for="title" class="text-dark"&gt;Title&lt;/label&gt;
+                                                                            &lt;input type="text" name="title" id="title" class="form-control" value="&lt;?= (isset($obj)) ? $obj['title'] : set_value('title') ?&gt;"&gt;
+                                                                        &lt;/div&gt;
+                                                                    &lt;/div&gt;
+                                                                    &lt;div class="col-md-12"&gt;
+                                                                        &lt;div class="form-group"&gt;
+                                                                            &lt;label class="text-dark"&gt;Description&lt;/label&gt;
+                                                                            &lt;textarea class="form-control" id="description" name="description" rows="3"&gt;&lt;?= (isset($obj)) ? $obj['description'] : set_value('description') ?&gt;&lt;/textarea&gt;
+                                                                        &lt;/div&gt;
+                                                                    &lt;/div&gt;
+                                                                &lt;/div&gt;
+                                                            &lt;/div&gt;
+                                                            &lt;div class="form-actions mt-2"&gt;
+                                                                &lt;a href="&lt;?= $btn_return['route']??'#' ?&gt;" class="&lt;?= $btn_return['class']??''?&gt;"&gt;
+                                                                    &lt;i class="&lt;?= $btn_return['icon']??'' ?&gt;"&gt;&lt;/i&gt; &lt;?= $btn_return['title']??'' ?&gt;
+                                                                &lt;/a&gt;
+                                                                &lt;button type="submit" class="&lt;?= $btn_submit['class']??''?&gt;"&gt;
+                                                                    &lt;i class="&lt;?= $btn_submit['icon']??'' ?&gt;"&gt;&lt;/i&gt; &lt;?= $btn_submit['title']??'' ?&gt;
+                                                                &lt;/button&gt;
+                                                            &lt;/div&gt;
+                                                        &lt;/form&gt;
+                                                    &lt;/div&gt;
+                                                &lt;/div&gt;
+                                            &lt;/div&gt;
+                                        &lt;/div&gt;
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+                                &lt;!-- Required vendors --&gt;
+                                &lt;script src="/themes/focus2/vendor/global/global.min.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/js/quixnav-init.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/js/custom.min.js"&gt;&lt;/script&gt;
+                                &lt;script src="/themes/focus2/vendor/select2/js/select2.full.min.js"&gt;&lt;/script&gt;
+                                &lt;!-- Form --&gt;
+                                &lt;script&gt;
+                                    $(document).ready(function () {
+                                        "use strict";
+                                        $('#title').focus();
+                                    });
+                                &lt;/script&gt;
+                                
+                            </pre>
+
+ 
+                        </div>
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+
+                    </section>
+                    <!-- end section -->
+
+                    <section id="line16" class="section">
+
+                    <div class="row">
+                        <div class="col-md-12 left-align">
+                            <h2 class="dark-text">How to create a new language <hr></h2>
+                        </div>
+                        
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+
+                    <p>To enable the controllers to be public and not pass the login security validation, just follow the steps below:</p>
+                            
+                    <h4>Create a new language <hr></h4>
+                    <ul>
+                        <li><strong>Step 1</strong> - Duplicate the "<strong>en</strong>" folder within languages "<strong>/system/app/Language</strong>".</li>
+                        <li><strong>Step 2</strong> - Change the folder name to your language abbreviation.</li>
+                        <li><strong>Step 3</strong> - Modify the text inside the <strong>App.php</strong> and <strong>Validation.php</strong> files.</li>
+                        <li><strong>Step 4</strong> - Open the "App.php" file in "<strong>/system/app/Config/App.php</strong>".</li>
+                        <li><strong>Step 5</strong> - Modify <strong>line 100</strong> by adding your new acronym to the array.</li>
+                        <li><strong>Step 6</strong> - Open the "App.php" file in "<strong>/system/app/Views/themes/focus2/main/header.php</strong>".</li>
+                        <li><strong>Step 7</strong> - Add a new link in the nav-item dropdown of the language menu eg:</li>
+                    </ul>
+
+                    <pre class="brush: html; highlight: [2,4]">
+                        &lt;a href="&lt;?= site_url('lang/en'); ?&gt;" class="dropdown-item"&gt;
+                        &lt;img src="/assets/flags/us_32_circle.png"&gt;
+                        &lt;span class="ml-2"&gt;&lt;?= lang("App.lang_en") ?&gt;&lt;/span&gt;
+                        &lt;/a&gt;                                
+                    </pre>
+
+                    </section>
+                    <!-- end section -->
+
+                    <section id="line18" class="section">
+
+                        <div class="row">
+                            <div class="col-md-12 left-align">
+                                <h2 class="dark-text">How to Create Add-on <hr></h2>
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p>Below you will learn how to create and install an add-on.</p>
+            
+                                <h4>How to create an add-on</h4>
+                                <p>There is an add-on called "Tasks", it is a basis on how to create an add-on, you can use it as a basis to create yours.</p>
+                                <img src="images/upload/Screenshot_8.png" height="350">
+                                <p>Add-ons in Codeigniter 4 follow the same folder pattern as the main application.<br>
+                                    Your add-on information is added to the app.json file.<br>
+                                    Create table, insert, update or delete are added to SQL files.</p>
+                                <img src="images/upload/Screenshot_9.png" height="350">
+                                <p>Below shows how to configure app.json</p>
+                                <img src="images/upload/Screenshot_10.png" height="350">
+
+                                <h4>How to install an add-on</h4>
+                                <p>Open the modules and upload the .zip file for the addon you want to use.</p>
+                                <img src="images/upload/Screenshot_3.png" height="350">
+                                <p>After loading, it will display a success message and list the new add-on.</p>
+                                <img src="images/upload/Screenshot_4.png" height="350">
+                                <p>To view the addon in the menu, you need to assign access permission to the addon, as shown below:</p>
+                                <img src="images/upload/Screenshot_5.png" height="350">
+                                <p>Assign the groups that can have access to this addon.</p>
+                                <img src="images/upload/Screenshot_6.png" height="350">
+                                <p>After assigning the permissions correctly, simply save and update the page that will display the addon menus in the system menu.</p>
+                                <img src="images/upload/Screenshot_7.png" height="350">
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                    </section>
+                    <!-- end section -->
+
+                    <section id="line22" class="section">
+
+                        <div class="row">
+                            <div class="col-md-12 left-align">
+                                <h2 class="dark-text">How to Activate 2FA <hr></h2>
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p>Access the settings and activate as shown in the image below:</p>
+                                <img src="images/upload/Screenshot_11.png" height="350">
+                                <p>After activating the settings, each user must access their profile and activate the 2FA function as shown in the image below:</p>
+                                <img src="images/upload/Screenshot_12.png" height="350">
+                                <p>After activating, the user must save the backup keys and the secret key. <br>
+                                Remembering that you must scan the QRCode with the <strong>Google Authenticator</strong> application or another similar application to be able to generate dynamic OTP codes.</p>
+                                <img src="images/upload/Screenshot_13.png" height="350">
+                                <h4>Google Authenticator</h4>
+                                <p><a href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2" target="_blank">Download from Play Store</a><br><a href="https://apps.apple.com/us/app/google-authenticator/id388497605" target="_blank">Download from App Store</a></p>
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                    </section>
+                    <!-- end section -->
+
+                    <section id="line23" class="section">
+
+                        <div class="row">
+                            <div class="col-md-12 left-align">
+                                <h2 class="dark-text">How to Activate oAuth <hr></h2>
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p>Below shows how to assign information to each provider and the return url in the system.</p>
+                                <img src="images/upload/Screenshot_14.png" height="350">
+                                <p>WebGuard uses the "<strong>HybridAuth</strong>" library to assign several providers, if you want to add more providers or see the documentation, just <a href="https://hybridauth.github.io/hybridauth/" target="_blank">click here</a>.</p>
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                    </section>
+                    <!-- end section -->
+
+                    <section id="line17" class="section">
+
+                    <div class="row">
+                        <div class="col-md-12 left-align">
+                            <h2 class="dark-text">Codeigniter 4 Course (Free) <hr></h2>
+                        </div>
+                        
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+
+                    <h4>Codeigniter 4 complete course <hr></h4>
+
+                    <a href="https://www.youtube.com/watch?v=DXoQ26TDGcY&list=PL79xP87McblnMZG-F1hnRLuMgM5C95nMG" target="_blank" class="btn btn-danger">Open full course on YouTube</a>
+                    <div class="media">
+                        <div class="fluid-width-video-wrapper" style="padding-top: 56.25%;"><iframe src="https://www.youtube.com/embed/DXoQ26TDGcY" frameborder="0" allowfullscreen="" id="fitvid10"></iframe></div>
+                    </div>
+                    </section>
+                    <!-- end section -->
+
+                    <section id="line2" class="section">
+
+                        <div class="row">
+                            <div class="col-md-12 left-align">
+                                <h2 class="dark-text">Framework Documentation <hr></h2>
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                        <h4>CodeIgniter 4</h4>
+
+                        <p>CodeIgniter is a PHP application development framework.<br>Currently the system uses version <strong>4.4.3</strong></p>
+
+                        <a href="https://codeigniter.com/user_guide/index.html" target="_blank" class="btn btn-primary">CodeIgniter4 User Guide</a>
+                        <a href="https://github.com/codeigniter4/CodeIgniter4" target="_blank" class="btn btn-info">CodeIgniter4 GitHub</a>
+
+                    </section>
+                    <!-- end section -->
+
+                    <section id="line3" class="section">
+
+                        <div class="row">
+                            <div class="col-md-12 left-align">
+                                <h2 class="dark-text">Support Desk <hr></h2>
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p>If you need assistance please contact us so we can help you in the best way, thanks!</p>
+                                <a href="https://eduardofiorini.bolddesk.com/" target="_blank"><img src="https://i.ibb.co/bJKbdWd/Support.png"/></a>
+                            </div>
+
+                        </div>
+                        <!-- end row -->
+
+                    </section>
+                    <!-- end section -->
+
+
+                    <section id="line4" class="section">
+
+                        <div class="row">
+                            <div class="col-md-12 left-align">
+                                <h2 class="dark-text">Project Updates (Changelog) <hr></h2>
+                            </div>
+                            <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h4>Changelog</h4>
+                                <pre class="brush: html">
+                                    -----------------------------------------------------------------------------------------
+                                    Version 2.0.0 - 28 March 2025
+                                    -----------------------------------------------------------------------------------------
+                                    - CodeIgniter v4.6.0
+                                    - Restructured layout/componentization.
+                                    - Added Addon Maker.
+                                    - Added Menu Manager.
+                                    - Added IP Manager
+                                    - Added Impersonate.
+                                    - Updated all composer dependencies.
+                                    - Fixed bug in Modules.
+                                    - Improved Addon Model.
+                                </pre>
+                                <pre class="brush: html">
+                                    -----------------------------------------------------------------------------------------
+                                    Version 1.4.0 - 31 December 2024
+                                    -----------------------------------------------------------------------------------------
+                                    - CodeIgniter v4.5.6
+                                    - Updated all composer components.
+                                    - Adjusted RTL orientation of the layout (side menu and button).
+                                    - Adjusted RTL orientation of the login (first access).
+                                </pre>
+                                <pre class="brush: html">
+                                    -----------------------------------------------------------------------------------------
+                                    Version 1.3.5 - 12 November 2023
+                                    -----------------------------------------------------------------------------------------
+                                    - CodeIgniter v4.4.3.
+                                    - Fixed Add-on Permissions.
+                                    - Focus2 Dark Theme (Backend).
+                                    - Adjustment in PT and ES Translation.
+                                    - Adjustment in the user menu.
+                                    - Adjustment in the frontend menu.
+                                    - Added RTL Support (Backend)
+                                    - Added Arabic language.
+                                    - Adjusted when deleting account from profile.
+                                    - Adjusted confirmation email tag.
+                                    - Documentation has been improved and updated.
+                                </pre>
+                                <pre class="brush: html">
+                                    -----------------------------------------------------------------------------------------
+                                    Version 1.3.0 - 08 July 2023
+                                    -----------------------------------------------------------------------------------------
+                                    - CodeIgniter v4.3.6.
+                                    - Created the Frontend page.
+                                    - Enable and Disable Frontend.
+                                    - Pusher notification.
+                                    - Add rules in the API.
+                                    - International Telephone Input.
+                                    - GDPR Cookies, Data and Deletion.
+                                    - Allow the API to select more than one permission group.
+                                    - Creation of Modules.
+                                    - Access permissions on modules.
+                                    - Allow to disable the use of modules.
+                                    - Using HMVC with WebGuard.
+                                    - Other minor improvements.
+                                </pre>
+                                <pre class="brush: html">
+                                    -----------------------------------------------------------------------------------------
+                                    Version 1.2.1 - 28 June 2022
+                                    -----------------------------------------------------------------------------------------
+                                    - Fixed responsive in table grids.
+                                    - Fixed Side-Menu and button transparency reported by Diego.
+                                    - Fixed the "oAuth Authentication" screen the responsive part.
+                                    - Updated CSS and JS from Focus2 template.
+                                    - CodeIgniter v4.2.1
+                                    - Composer Updated all components.
+                                    - Field Country and User Language and Edited Profile
+                                </pre>
+                                <pre class="brush: html">
+                                    -----------------------------------------------------------------------------------------
+                                    Version 1.2.0 - 29 April 2022
+                                    -----------------------------------------------------------------------------------------
+                                    - Added DataGrid pagination through the database in data blocks.
+                                    - Added description of the permissions group in the users list.
+                                    - Added email sending test in settings.
+                                    - Fixes of "use strict" in DataGrid.
+                                    - Fixes in notifications and alerts.
+                                    - Fixes in sending e-mail.
+                                    - Fixes in user profile update.
+                                    - Fixes when deleting user allows to delete their activities together.
+                                    - Fixes in recaptcha and hcaptcha.
+                                    - Updated all composer components.
+                                    - Framework update for CodeIgniter v4.1.9.
+                                    - Among other Fixes.
+                                </pre>
+                                <pre class="brush: html">
+                                    -----------------------------------------------------------------------------------------
+                                    Version 1.1.0 - 04 February 2022
+                                    -----------------------------------------------------------------------------------------
+                                    - Documentation Update.
+                                    - PHP 8.X.X support.
+                                    - Framework Update for CodeIgniter v4.1.8.
+                                </pre>
+                                <pre class="brush: html">
+                                    -----------------------------------------------------------------------------------------
+                                    Version 1.0.0 - 16 January 2022
+                                    -----------------------------------------------------------------------------------------
+                                    - Initial Release.
+                                </pre>
+
+                            </div>
+                        </div>
+                        <!-- end row -->
+
+                    </section>
+                    <!-- end section -->
+
+                </div>
+                <!-- // end .col -->
+
+            </div>
+            <!-- // end .row -->
+
+        </div>
+        <!-- // end container -->
+
+    </div>
+    <!-- end wrapper -->
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/retina.js"></script>
+    <script src="js/jquery.fitvids.js"></script>
+    <script src="js/wow.js"></script>
+    <script src="js/jquery.prettyPhoto.js"></script>
+
+    <!-- CUSTOM PLUGINS -->
+    <script src="js/custom.js"></script>
+    <script src="js/main.js"></script>
+
+    <script src="js/syntax-highlighter/scripts/shCore.js"></script>
+    <script src="js/syntax-highlighter/scripts/shBrushXml.js"></script>
+    <script src="js/syntax-highlighter/scripts/shBrushCss.js"></script>
+    <script src="js/syntax-highlighter/scripts/shBrushJScript.js"></script>
+
+</body>
+
+</html>
